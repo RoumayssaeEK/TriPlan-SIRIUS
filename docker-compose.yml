@@ -1,0 +1,27 @@
+services:
+  mongo-activities:
+    image: mongo:7
+    container_name: mongo-activities
+    volumes:
+      - mongo-activities-data:/data/db
+    ports:
+      - "27017:27017"   # exposed for local debugging only
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  activities:
+    build: ./services/activities
+    container_name: activities
+    environment:
+      MONGODB_URI: mongodb://mongo-activities:27017/triplan_activities
+    ports:
+      - "8204:8204"
+    depends_on:
+      mongo-activities:
+        condition: service_healthy
+
+volumes:
+  mongo-activities-data:

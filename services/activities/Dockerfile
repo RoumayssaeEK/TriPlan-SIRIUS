@@ -14,7 +14,7 @@ RUN mvn package -DskipTests -B
 FROM eclipse-temurin:17-jre
 WORKDIR /app
 
-# Non-root user, for security
+# Non-root user
 RUN useradd --system --no-create-home appuser
 USER appuser
 

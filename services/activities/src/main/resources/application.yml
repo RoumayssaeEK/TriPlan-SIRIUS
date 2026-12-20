@@ -1,0 +1,15 @@
+server:
+  port: 8204
+
+spring:
+  application:
+    name: activities
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/triplan_activities}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
